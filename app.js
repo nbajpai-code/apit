@@ -150,6 +150,12 @@ function updateGeneratedCode() {
     case 'bruno':
       generatedText = generateBrunoFile(method, url, headers, body, includeBody);
       break;
+    case 'python':
+      generatedText = generatePythonCode(method, url, headers, body, includeBody);
+      break;
+    case 'perl':
+      generatedText = generatePerlCode(method, url, headers, body, includeBody);
+      break;
   }
 
   codeOutput.textContent = generatedText;
@@ -527,4 +533,111 @@ function showToast(message) {
   setTimeout(() => {
     toast.remove();
   }, 2800);
+}
+
+// Python Requests Code Generator
+function generatePythonCode(method, url, headers, body, includeBody) {
+  let headerStr = JSON.stringify(headers, null, 4);
+  let code = `import requests\nimport json\n\nurl = "${url}"\nheaders = ${headerStr}\n\n`;
+  
+  if (includeBody) {
+    try {
+      const parsedBody = JSON.parse(body);
+      code += `payload = ${JSON.stringify(parsedBody, null, 4)}\n\n`;
+      code += `response = requests.${method.toLowerCase()}(url, headers=headers, json=payload)\n`;
+    } catch (e) {
+      const escapedBody = body.replace(/"/g, '\\"').replace(/\n/g, '\\n');
+      code += `payload = "${escapedBody}"\n\n`;
+      code += `response = requests.${method.toLowerCase()}(url, headers=headers, data=payload)\n`;
+    }
+  } else {
+    code += `response = requests.${method.toLowerCase()}(url, headers=headers)\n`;
+  }
+
+  code += `
+print(f"Status Code: {response.status_code}")
+try:
+    print(json.dumps(response.json(), indent=4))
+except json.JSONDecodeError:
+    print(response.text)
+`;
+  return code;
+}
+
+// Perl HTTP::Tiny Code Generator
+function generatePerlCode(method, url, headers, body, includeBody) {
+  let headersPerl = '';
+  for (const [k, v] of Object.entries(headers)) {
+    headersPerl += `        '${k.replace(/'/g, "\\'")}' => '${v.replace(/'/g, "\\'")}',\n`;
+  }
+
+  let code = `use strict;
+use warnings;
+use HTTP::Tiny;
+use JSON::PP;
+
+my $url = '${url.replace(/'/g, "\\'")}';
+my $http = HTTP::Tiny->new;
+
+my $headers = {
+${headersPerl}    'Accept' => 'application/json'
+};
+
+my $response;
+`;
+
+  if (includeBody) {
+    try {
+      const parsedBody = JSON.parse(body);
+      code += `my $payload = encode_json(${formatJsonToPerlHash(parsedBody)});\n\n`;
+    } catch(e) {
+      const escapedBody = body.replace(/'/g, "\\'").replace(/\n/g, "\\n");
+      code += `my $payload = '${escapedBody}';\n\n`;
+    }
+    
+    code += `$response = $http->request('${method}', $url, {
+    headers => $headers,
+    content => $payload
+});`;
+  } else {
+    code += `$response = $http->request('${method}', $url, {
+    headers => $headers
+});`;
+  }
+
+  code += `
+
+if ($response->{success}) {
+    print "Status Code: $response->{status}\\n";
+    if ($response->{content}) {
+        eval {
+            my $json = decode_json($response->{content});
+            print "Response:\\n" . JSON::PP->new->utf8->pretty->encode($json) . "\\n";
+        } or do {
+            print "Response:\\n$response->{content}\\n";
+        };
+    }
+} else {
+    print "Error: $response->{status} - $response->{reason}\\n";
+}
+`;
+  return code;
+}
+
+// Helper: Convert JS object/array to Perl hash/array reference literal
+function formatJsonToPerlHash(obj) {
+  if (obj === null) return 'undef';
+  if (typeof obj === 'string') return `'${obj.replace(/'/g, "\\'")}'`;
+  if (typeof obj === 'number' || typeof obj === 'boolean') return obj.toString();
+  if (Array.isArray(obj)) {
+    return '[' + obj.map(formatJsonToPerlHash).join(', ') + ']';
+  }
+  if (typeof obj === 'object') {
+    let pairs = [];
+    for (const [k, v] of Object.entries(obj)) {
+      pairs.push(`'${k.replace(/'/g, "\\'")}' => ${formatJsonToPerlHash(v)}`);
+    }
+    return '{ ' + pairs.join(', ') + ' }';
+  }
+  return 'undef';
 }
