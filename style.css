@@ -792,3 +792,120 @@ footer a {
 footer a:hover {
   color: var(--color-primary);
 }
+
+/* Card Interactive Tabs */
+.card-tabs {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+}
+
+.card-tab {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-tab:hover {
+  color: var(--color-primary);
+}
+
+.card-tab.active {
+  color: var(--color-primary);
+}
+
+.card-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-primary);
+}
+
+/* Card Panel Content */
+.card-panel-overview, .card-panel-resources {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Resources & Case Studies Styling */
+.case-study-block {
+  background: rgba(56, 189, 248, 0.03);
+  border-left: 3px solid var(--color-primary);
+  padding: 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.case-study-title {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.case-study-desc {
+  color: var(--text-muted);
+}
+
+.resources-links-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resource-link-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-link-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.resource-link-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  padding: 2px 0;
+}
+
+.resource-link-item:hover {
+  color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.resource-link-item svg {
+  color: var(--text-dark);
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.resource-link-item:hover svg {
+  color: var(--color-primary);
+}
+

@@ -58,6 +58,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial update
   updateGeneratedCode();
+
+  // Initialize interactive card tab selectors
+  initCardTabs();
 });
 
 // Manage Request Method Change (Show/Hide Request Body)
@@ -459,7 +462,40 @@ function cardMatchesSearch(card, query) {
   const name = card.querySelector('h3').textContent.toLowerCase();
   const desc = card.querySelector('.tool-desc').textContent.toLowerCase();
   const dev = card.querySelector('.tool-developer').textContent.toLowerCase();
-  return name.includes(query) || desc.includes(query) || dev.includes(query);
+  const caseStudyText = card.querySelector('.case-study-desc')?.textContent.toLowerCase() || '';
+  const caseStudyTitle = card.querySelector('.case-study-title')?.textContent.toLowerCase() || '';
+  
+  return name.includes(query) || 
+         desc.includes(query) || 
+         dev.includes(query) || 
+         caseStudyText.includes(query) || 
+         caseStudyTitle.includes(query);
+}
+
+// Initialize Interactive Card Tab Event Listeners
+function initCardTabs() {
+  const cards = document.querySelectorAll('.tool-card');
+  cards.forEach(card => {
+    const tabs = card.querySelectorAll('.card-tab');
+    const panelOverview = card.querySelector('.card-panel-overview');
+    const panelResources = card.querySelector('.card-panel-resources');
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        const target = tab.getAttribute('data-target');
+        if (target === 'overview') {
+          panelOverview.style.display = 'flex';
+          panelResources.style.display = 'none';
+        } else {
+          panelOverview.style.display = 'none';
+          panelResources.style.display = 'flex';
+        }
+      });
+    });
+  });
 }
 
 // Copy Code to Clipboard

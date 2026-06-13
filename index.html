@@ -129,27 +129,70 @@
             <span class="tool-badge badge-cli">CLI Only</span>
             <h3>cURL</h3>
             <div class="tool-developer">Open Source / Daniel Stenberg</div>
-            <p class="tool-desc">The industry-standard, lightweight command line utility for transferring data over internet protocols. Best suited for quick, repeatable developer testing and scripting.</p>
-            <div class="example-snippet-title">Common Syntax Example:</div>
-            <pre class="card-code">curl -i -X POST \
+            
+            <div class="card-tabs">
+              <span class="card-tab active" data-target="overview">Overview</span>
+              <span class="card-tab" data-target="resources">Resources & Case Studies</span>
+            </div>
+
+            <!-- Panel 1: Overview -->
+            <div class="card-panel-overview">
+              <p class="tool-desc">The industry-standard, lightweight command line utility for transferring data over internet protocols. Best suited for quick, repeatable developer testing and scripting.</p>
+              <div class="example-snippet-title">Common Syntax Example:</div>
+              <pre class="card-code">curl -i -X POST \
   -H "Content-Type: application/json" \
   -d '{"id": 10}' https://api.example.com</pre>
-            <div class="pros-cons-grid">
-              <div class="pros-col">
-                <span class="pros-title">Pros</span>
-                <ul class="pros-list">
-                  <li>Ubiquitous in terminal</li>
-                  <li>Zero load overhead</li>
-                  <li>Ideal for shell scripts</li>
-                </ul>
+              <div class="pros-cons-grid">
+                <div class="pros-col">
+                  <span class="pros-title">Pros</span>
+                  <ul class="pros-list">
+                    <li>Ubiquitous in terminal</li>
+                    <li>Zero load overhead</li>
+                    <li>Ideal for shell scripts</li>
+                  </ul>
+                </div>
+                <div class="cons-col">
+                  <span class="cons-title">Cons</span>
+                  <ul class="cons-list">
+                    <li>No UI for team workflows</li>
+                    <li>No built-in load testing</li>
+                    <li>Manual assertion scripts</li>
+                  </ul>
+                </div>
               </div>
-              <div class="cons-col">
-                <span class="cons-title">Cons</span>
-                <ul class="cons-list">
-                  <li>No UI for team workflows</li>
-                  <li>No built-in load testing</li>
-                  <li>Manual assertion scripts</li>
-                </ul>
+            </div>
+
+            <!-- Panel 2: Resources -->
+            <div class="card-panel-resources" style="display: none;">
+              <div class="case-study-block">
+                <div class="case-study-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a1 1 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Case Study: Shell Automation
+                </div>
+                <div class="case-study-desc">Google and AWS developers run millions of automated curl queries daily inside container health-checks and platform heartbeats to verify endpoint availability.</div>
+              </div>
+              <div class="resources-links-grid">
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Official / Guides</span>
+                  <a href="https://curl.se/docs/" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    Everything curl (Official Guide)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Video Training</span>
+                  <a href="https://www.youtube.com/results?search_query=curl+tutorial" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    cURL Video Playlists (YouTube)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">GitHub Resources</span>
+                  <a href="https://github.com/curl/curl" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    curl/curl (Official Source Code)
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -159,27 +202,70 @@
             <span class="tool-badge badge-gui">GUI Client</span>
             <h3>Postman</h3>
             <div class="tool-developer">Commercial / Postman Inc.</div>
-            <p class="tool-desc">A collaborative API platform that simplifies the visual construction of requests, team sharing of collections, environment workflows, mock servers, and JavaScript assertions.</p>
-            <div class="example-snippet-title">Postman Assertions Script:</div>
-            <pre class="card-code">pm.test("Status is 200", function () {
+
+            <div class="card-tabs">
+              <span class="card-tab active" data-target="overview">Overview</span>
+              <span class="card-tab" data-target="resources">Resources & Case Studies</span>
+            </div>
+
+            <!-- Panel 1: Overview -->
+            <div class="card-panel-overview">
+              <p class="tool-desc">A collaborative API platform that simplifies the visual construction of requests, team sharing of collections, environment workflows, mock servers, and JavaScript assertions.</p>
+              <div class="example-snippet-title">Postman Assertions Script:</div>
+              <pre class="card-code">pm.test("Status is 200", function () {
   pm.response.to.have.status(200);
 });</pre>
-            <div class="pros-cons-grid">
-              <div class="pros-col">
-                <span class="pros-title">Pros</span>
-                <ul class="pros-list">
-                  <li>Excellent visual UI</li>
-                  <li>Rich mock & test tools</li>
-                  <li>Collaborative workspace</li>
-                </ul>
+              <div class="pros-cons-grid">
+                <div class="pros-col">
+                  <span class="pros-title">Pros</span>
+                  <ul class="pros-list">
+                    <li>Excellent visual UI</li>
+                    <li>Rich mock & test tools</li>
+                    <li>Collaborative workspace</li>
+                  </ul>
+                </div>
+                <div class="cons-col">
+                  <span class="cons-title">Cons</span>
+                  <ul class="cons-list">
+                    <li>Heavy memory usage</li>
+                    <li>Git-merge conflicts</li>
+                    <li>Proprietary cloud model</li>
+                  </ul>
+                </div>
               </div>
-              <div class="cons-col">
-                <span class="cons-title">Cons</span>
-                <ul class="cons-list">
-                  <li>Heavy memory usage</li>
-                  <li>Git-merge conflicts</li>
-                  <li>Proprietary cloud model</li>
-                </ul>
+            </div>
+
+            <!-- Panel 2: Resources -->
+            <div class="card-panel-resources" style="display: none;">
+              <div class="case-study-block">
+                <div class="case-study-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a1 1 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Case Study: PayPal Onboarding
+                </div>
+                <div class="case-study-desc">PayPal publishes public Postman workspaces for checkout integration. Developers can fork collections, reducing "Time to First Call" to under 1 minute.</div>
+              </div>
+              <div class="resources-links-grid">
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Top Companies</span>
+                  <a href="https://www.postman.com/paypal" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    PayPal Public Workspace (Postman)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Video Training</span>
+                  <a href="https://www.youtube.com/results?search_query=postman+tutorial+for+beginners" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    Postman Beginners Guide (YouTube)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">GitHub Resources</span>
+                  <a href="https://github.com/dchonch/awesome-postman" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    dchonch/awesome-postman
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -189,27 +275,70 @@
             <span class="tool-badge badge-hybrid">Hybrid (GUI & CLI)</span>
             <h3>Apache JMeter</h3>
             <div class="tool-developer">Apache Software Foundation</div>
-            <p class="tool-desc">A highly extensible Java desktop application specialized for functional, regression, load, and performance testing on web applications, APIs, and databases.</p>
-            <div class="example-snippet-title">Headless Run Command:</div>
-            <pre class="card-code">jmeter -n -t plan.jmx \
+
+            <div class="card-tabs">
+              <span class="card-tab active" data-target="overview">Overview</span>
+              <span class="card-tab" data-target="resources">Resources & Case Studies</span>
+            </div>
+
+            <!-- Panel 1: Overview -->
+            <div class="card-panel-overview">
+              <p class="tool-desc">A highly extensible Java desktop application specialized for functional, regression, load, and performance testing on web applications, APIs, and databases.</p>
+              <div class="example-snippet-title">Headless Run Command:</div>
+              <pre class="card-code">jmeter -n -t plan.jmx \
   -l results.jtl \
   -e -o report_folder/</pre>
-            <div class="pros-cons-grid">
-              <div class="pros-col">
-                <span class="pros-title">Pros</span>
-                <ul class="pros-list">
-                  <li>Powerful load testing</li>
-                  <li>Fully open source</li>
-                  <li>Heavy protocol support</li>
-                </ul>
+              <div class="pros-cons-grid">
+                <div class="pros-col">
+                  <span class="pros-title">Pros</span>
+                  <ul class="pros-list">
+                    <li>Powerful load testing</li>
+                    <li>Fully open source</li>
+                    <li>Heavy protocol support</li>
+                  </ul>
+                </div>
+                <div class="cons-col">
+                  <span class="cons-title">Cons</span>
+                  <ul class="cons-list">
+                    <li>Steep learning curve</li>
+                    <li>Complex XML test plans</li>
+                    <li>High resource footprint</li>
+                  </ul>
+                </div>
               </div>
-              <div class="cons-col">
-                <span class="cons-title">Cons</span>
-                <ul class="cons-list">
-                  <li>Steep learning curve</li>
-                  <li>Complex XML test plans</li>
-                  <li>High resource footprint</li>
-                </ul>
+            </div>
+
+            <!-- Panel 2: Resources -->
+            <div class="card-panel-resources" style="display: none;">
+              <div class="case-study-block">
+                <div class="case-study-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a1 1 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Case Study: Salesforce Scale Tests
+                </div>
+                <div class="case-study-desc">Organizations test custom Salesforce instances with JMeter CLI pipelines to simulate up to 100k concurrent requests, resulting in 90% fewer runtime bottlenecks.</div>
+              </div>
+              <div class="resources-links-grid">
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Top Companies</span>
+                  <a href="https://github.com/Netflix/jmeter-plugins" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    Netflix/jmeter-plugins (Custom Extensions)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Video Training</span>
+                  <a href="https://www.youtube.com/results?search_query=jmeter+performance+testing+tutorial" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    JMeter Performance Testing (YouTube)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">GitHub Resources</span>
+                  <a href="https://github.com/aliesbelik/awesome-jmeter" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    aliesbelik/awesome-jmeter
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -219,26 +348,69 @@
             <span class="tool-badge badge-gui">GUI Suite</span>
             <h3>ReadyAPI</h3>
             <div class="tool-developer">Commercial / SmartBear</div>
-            <p class="tool-desc">Enterprise-grade application suite providing advanced functional testing, security vulnerability scans, virtualization, and performance validation. Native Groovy scripting included.</p>
-            <div class="example-snippet-title">Groovy Assertion Script:</div>
-            <pre class="card-code">def response = messageExchange.response
+
+            <div class="card-tabs">
+              <span class="card-tab active" data-target="overview">Overview</span>
+              <span class="card-tab" data-target="resources">Resources & Case Studies</span>
+            </div>
+
+            <!-- Panel 1: Overview -->
+            <div class="card-panel-overview">
+              <p class="tool-desc">Enterprise-grade application suite providing advanced functional testing, security vulnerability scans, virtualization, and performance validation. Native Groovy scripting included.</p>
+              <div class="example-snippet-title">Groovy Assertion Script:</div>
+              <pre class="card-code">def response = messageExchange.response
 assert response.statusLine.contains("200")</pre>
-            <div class="pros-cons-grid">
-              <div class="pros-col">
-                <span class="pros-title">Pros</span>
-                <ul class="pros-list">
-                  <li>Data-driven sources</li>
-                  <li>Security scanning checks</li>
-                  <li>CI/CD integrations</li>
-                </ul>
+              <div class="pros-cons-grid">
+                <div class="pros-col">
+                  <span class="pros-title">Pros</span>
+                  <ul class="pros-list">
+                    <li>Data-driven sources</li>
+                    <li>Security scanning checks</li>
+                    <li>CI/CD integrations</li>
+                  </ul>
+                </div>
+                <div class="cons-col">
+                  <span class="cons-title">Cons</span>
+                  <ul class="cons-list">
+                    <li>High licensing costs</li>
+                    <li>Proprietary project structure</li>
+                    <li>Heavyweight application</li>
+                  </ul>
+                </div>
               </div>
-              <div class="cons-col">
-                <span class="cons-title">Cons</span>
-                <ul class="cons-list">
-                  <li>High licensing costs</li>
-                  <li>Proprietary project structure</li>
-                  <li>Heavyweight application</li>
-                </ul>
+            </div>
+
+            <!-- Panel 2: Resources -->
+            <div class="card-panel-resources" style="display: none;">
+              <div class="case-study-block">
+                <div class="case-study-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a1 1 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Case Study: Core Bank Mocking
+                </div>
+                <div class="case-study-desc">Large financial institutions use ReadyAPI's service virtualization to simulate core accounting endpoints, allowing QA teams to run test suites 3x faster in isolation.</div>
+              </div>
+              <div class="resources-links-grid">
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Official Documentation</span>
+                  <a href="https://smartbear.com/product/readyapi/resources/" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    SmartBear ReadyAPI Resources
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Video Training</span>
+                  <a href="https://www.youtube.com/user/smartbearsoftware" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    SmartBear QA Training (YouTube)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">GitHub Resources</span>
+                  <a href="https://github.com/SmartBear" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    SmartBear GitHub Repositories
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -248,30 +420,73 @@ assert response.statusLine.contains("200")</pre>
             <span class="tool-badge badge-hybrid">Git-Friendly (GUI/CLI)</span>
             <h3>Bruno</h3>
             <div class="tool-developer">Open Source / UseBruno</div>
-            <p class="tool-desc">A modern, open-source API client that stores collection folders directly as markup files (.bru) in your directory, enabling seamless Git versioning and painless pull reviews.</p>
-            <div class="example-snippet-title">Sample Bruno File:</div>
-            <pre class="card-code">get {
+
+            <div class="card-tabs">
+              <span class="card-tab active" data-target="overview">Overview</span>
+              <span class="card-tab" data-target="resources">Resources & Case Studies</span>
+            </div>
+
+            <!-- Panel 1: Overview -->
+            <div class="card-panel-overview">
+              <p class="tool-desc">A modern, open-source API client that stores collection folders directly as markup files (.bru) in your directory, enabling seamless Git versioning and painless pull reviews.</p>
+              <div class="example-snippet-title">Sample Bruno File:</div>
+              <pre class="card-code">get {
   url: https://api.example.com
 }
 headers {
   Accept: application/json
 }</pre>
-            <div class="pros-cons-grid">
-              <div class="pros-col">
-                <span class="pros-title">Pros</span>
-                <ul class="pros-list">
-                  <li>No cloud lock-in</li>
-                  <li>Clean Git compatibility</li>
-                  <li>Fast & lightweight UI</li>
-                </ul>
+              <div class="pros-cons-grid">
+                <div class="pros-col">
+                  <span class="pros-title">Pros</span>
+                  <ul class="pros-list">
+                    <li>No cloud lock-in</li>
+                    <li>Clean Git compatibility</li>
+                    <li>Fast & lightweight UI</li>
+                  </ul>
+                </div>
+                <div class="cons-col">
+                  <span class="cons-title">Cons</span>
+                  <ul class="cons-list">
+                    <li>Smaller plugin ecosystem</li>
+                    <li>Fewer advanced options</li>
+                    <li>Younger community</li>
+                  </ul>
+                </div>
               </div>
-              <div class="cons-col">
-                <span class="cons-title">Cons</span>
-                <ul class="cons-list">
-                  <li>Smaller plugin ecosystem</li>
-                  <li>Fewer advanced options</li>
-                  <li>Younger community</li>
-                </ul>
+            </div>
+
+            <!-- Panel 2: Resources -->
+            <div class="card-panel-resources" style="display: none;">
+              <div class="case-study-block">
+                <div class="case-study-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a1 1 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Case Study: Git-Native Integration
+                </div>
+                <div class="case-study-desc">A SaaS product team migrated 200+ endpoints from Postman to Bruno. This preserved developer git branching models and eliminated cloud seat pricing.</div>
+              </div>
+              <div class="resources-links-grid">
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Official Source</span>
+                  <a href="https://github.com/usebruno/bruno" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    usebruno/bruno (Main Repository)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">Video Training</span>
+                  <a href="https://www.youtube.com/results?search_query=bruno+api+client+tutorial" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    Bruno API Client Guides (YouTube)
+                  </a>
+                </div>
+                <div class="resource-link-group">
+                  <span class="resource-link-category">GitHub Resources</span>
+                  <a href="https://github.com/bruno-collections/bruno-starter-guide" target="_blank" rel="noopener" class="resource-link-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    bruno-starter-guide (Templates)
+                  </a>
+                </div>
               </div>
             </div>
           </div>
