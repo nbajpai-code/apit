@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apit-toolkit"
+version = "1.0.0"
+description = "API Testing Toolkit: OpenAPI 3.x OWASP Linter and Offline Contract/SLA Runner"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+apit-cli = "apit_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["apit_toolkit*"]
